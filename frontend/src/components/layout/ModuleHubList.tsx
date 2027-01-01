@@ -201,7 +201,7 @@ export default function ModuleHubList({
                     <TableCell className='align-middle'>
                       <Badge
                         variant='outline'
-                        className='border-emerald-700/25 bg-emerald-50/70 font-mono text-[10.5px] font-semibold text-emerald-900'
+                        className='border-emerald-700/25 bg-emerald-50/70 tabular-nums text-[10.5px] font-semibold text-emerald-900'
                       >
                         {item.step}
                       </Badge>
