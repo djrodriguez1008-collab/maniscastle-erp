@@ -434,9 +434,7 @@ export function ExecutivePeriodDashboard() {
               <CardTitle className='text-sm font-bold text-foreground'>
                 {`Resumen Contable — ${periodLabel}`}
               </CardTitle>
-              <p className='text-[11px] text-muted-foreground'>
-                Sumatoria de ingresos (Ventas POS + Facturas) vs egresos (Compras)
-              </p>
+
             </div>
             <Badge
               variant='outline'
@@ -553,9 +551,7 @@ export function ExecutivePeriodDashboard() {
               <CardTitle className='text-sm font-bold text-foreground'>
                 {`Descuentos y Movimientos de Stock — ${periodLabel}`}
               </CardTitle>
-              <p className='text-[11px] text-muted-foreground'>
-                Salidas descontadas del stock, ingresos y saldo resultante
-              </p>
+
             </div>
             <div className='flex items-center gap-1 print:hidden'>
               <Button
