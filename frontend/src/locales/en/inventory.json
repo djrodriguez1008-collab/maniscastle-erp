@@ -1,4 +1,168 @@
 {
   "title": "Inventory",
-  "list": "List"
+  "list": "List",
+  "description": "Centralized stock, picking, and distribution management",
+  "no_results": "No results found",
+  "no_orchestrated": "Not orchestrated",
+  "showing_records": "Showing {start} to {end} of {total} records",
+  "page_of": "Page {current} of {total}",
+  "modules": {
+    "movements": {
+      "title": "Inventory Movements",
+      "description": "Centralized control of transfers, picking, dispatches, and receipts (Stock Entry)"
+    },
+    "batches_pt": {
+      "title": "Finished Goods Batches",
+      "description": "Management and traceability of Finished Goods batches"
+    }
+  },
+  "stock_entry": {
+    "title": "Stock Entry",
+    "stock_entry_type": "Stock Entry Type",
+    "purpose": "Purpose",
+    "types": {
+      "Material Receipt": "Material Receipt",
+      "Material Issue": "Material Issue",
+      "Material Transfer": "Material Transfer",
+      "Material Consumption": "Material Consumption",
+      "Manufacture": "Manufacture",
+      "Repack": "Repack"
+    },
+    "purposes": {
+      "Material Receipt": "Material Receipt",
+      "Material Transfer": "Material Transfer",
+      "Material Issue": "Material Issue",
+      "Material Consumption": "Material Consumption",
+      "Manufacture": "Manufacture",
+      "Repack": "Repack"
+    }
+  },
+  "quality_inspection": {
+    "inspection_type": "Inspection Type",
+    "types": {
+      "Incoming": "Incoming",
+      "Outgoing": "Outgoing",
+      "In Process": "In Process"
+    }
+  },
+  "movements": {
+    "title": "Inventory Movements",
+    "subtitle": "Warehouse transfers and stock adjustments (Stock Entry)",
+    "new_title": "New Movement",
+    "detail_title": "Movement Details",
+    "information": "Movement Information",
+    "tracking": "Signatures & Workflow Control",
+    "alistador": "Picker",
+    "revisor": "Reviewer & Totals",
+    "vendedor": "Seller (Receiver)",
+    "canastilla_no": "Crate #",
+    "canastillas_qty": "Crates",
+    "bolsas_qty": "Bags",
+    "cajas_qty": "Boxes",
+    "items_title": "ITEMS FOR DISTRIBUTION (DIGITAL PICK LIST)",
+    "flow_completed": "WORKFLOW COMPLETED",
+    "stock_updated": "Stock updated successfully",
+    "approve_revision": "APPROVE REVIEW",
+    "execute_despacho": "EXECUTE DISPATCH",
+    "confirm_reception": "CONFIRM RECEPTION",
+    "table": {
+      "id": "ID",
+      "type_purpose": "Type / Purpose",
+      "module": "Module",
+      "workflow_state": "Workflow State",
+      "date": "Date",
+      "status": "Status",
+      "alistador": "Picker",
+      "revisor": "Reviewer",
+      "vendedor": "Seller",
+      "canastilla": "Crate",
+      "empaque": "Packaging",
+      "actions": "Actions"
+    },
+    "workflow_states": {
+      "Alistado": "Picked",
+      "Revisado": "Reviewed",
+      "Despachado": "Dispatched",
+      "Recibido": "Received"
+    },
+    "form": {
+      "company": "Company",
+      "date": "Date",
+      "module": "Module",
+      "items": "Items",
+      "add_item": "Add Item",
+      "item_number": "Item {number}",
+      "item_code": "Item Code",
+      "select_item": "Select item...",
+      "quantity": "Quantity",
+      "source_warehouse": "Source Warehouse",
+      "select_source_warehouse": "Select source warehouse...",
+      "target_warehouse": "Target Warehouse",
+      "select_target_warehouse": "Select target warehouse...",
+      "loading": "Loading...",
+      "create": "Create",
+      "error_create": "Error creating movement"
+    },
+    "modal": {
+      "revision": {
+        "title": "Approve Review",
+        "description": "Complete the reviewer information and packaging details to continue.",
+        "revisor_label": "Reviewer Name",
+        "revisor_placeholder": "E.g.: John Doe",
+        "canastilla_label": "Crate Number",
+        "canastilla_placeholder": "E.g.: CRT-001",
+        "canastillas": "Crates",
+        "bolsas": "Bags",
+        "cajas": "Boxes",
+        "cancel": "Cancel",
+        "confirm": "Confirm Review",
+        "processing": "Processing...",
+        "validation_error": "Reviewer name and crate number are required"
+      },
+      "despacho": {
+        "title": "Execute Dispatch",
+        "description": "This action confirms physical warehouse exit and officially updates inventory.",
+        "warning": "⚠️ Warning: Once confirmed, stock will be automatically deducted from the system.",
+        "cancel": "Cancel",
+        "confirm": "Confirm Dispatch",
+        "processing": "Processing..."
+      },
+      "recepcion": {
+        "title": "Confirm Reception",
+        "description": "Record the name of the seller receiving the products at the module.",
+        "vendedor_label": "Seller Name",
+        "vendedor_placeholder": "E.g.: Jane Smith",
+        "cancel": "Cancel",
+        "confirm": "Confirm Reception",
+        "processing": "Processing...",
+        "validation_error": "Seller name is required"
+      }
+    }
+  },
+  "batches": {
+    "title": "Finished Goods Batches",
+    "subtitle": "Batch management and product traceability",
+    "new_title": "New Batch",
+    "detail_title": "Batch Details",
+    "table": {
+      "id": "Batch ID",
+      "item": "Item",
+      "manufacturing_date": "Manufacturing Date",
+      "expiry_date": "Expiry Date",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "form": {
+      "batch_id": "Batch ID",
+      "item": "Item",
+      "manufacturing_date": "Manufacturing Date",
+      "expiry_date": "Expiry Date",
+      "create": "Create",
+      "error_create": "Error creating batch"
+    }
+  }
 }

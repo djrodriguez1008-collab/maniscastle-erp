@@ -439,6 +439,24 @@
       "troubleshooting": "Troubleshooting",
       "faq": "Frequently Asked Questions",
       "contact_support": "Contact Support"
+    },
+    "dialogs": {
+      "create_title": "Create New User",
+      "edit_title": "Edit User",
+      "delete_title": "Delete User",
+      "delete_message": "Are you sure you want to delete user {email}?",
+      "deleteDescription": "Are you sure you want to delete user \"{{email}}\"? This action cannot be undone.",
+      "disable_title": "Disable User",
+      "disable_message": "Are you sure you want to disable user {email}?",
+      "lock_title": "Lock User",
+      "lock_message": "Are you sure you want to lock user {email}?",
+      "reset_password_title": "Reset Password",
+      "reset_password_message": "Are you sure you want to reset the password for user {email}?",
+      "invalidate_sessions_title": "Invalidate Sessions",
+      "invalidate_sessions_message": "Are you sure you want to invalidate all sessions for user {email}?",
+      "bulk_edit_title": "Bulk Edit",
+      "bulk_delete_title": "Bulk Delete",
+      "bulk_delete_message": "Are you sure you want to delete {count} selected users?"
     }
   }
 }
