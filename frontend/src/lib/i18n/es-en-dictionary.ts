@@ -670,6 +670,9 @@ export const EXACT_ES_TO_EN: Record<string, string> = {
   'Productos comprados ya procesados que ingresan directo para venta sin empaque.': 'Pre-processed purchased products entering directly for sale without packaging.',
   'Portal de solicitud de pedidos para puntos de venta y módulos con PIN.': 'Order request portal for points of sale and PIN-protected modules.',
   'Administración de puntos de venta autorizados y códigos PIN de acceso.': 'Management of authorized points of sale and access PIN codes.',
+  'Inventario, Alistamiento y Distribución': 'Inventory, Picking & Distribution',
+  'Control de stock en tiempo real, lotes FEFO, despachos y las 3 rutas de entrega.': 'Real-time stock control, FEFO batches, dispatches, and the 3 delivery routes.',
+  'Rutas (1, 2, 3)': 'Routes (1, 2, 3)',
 
   // Compras
   'Compras': 'Purchases',
