@@ -118,6 +118,25 @@ const fmt = (n: number, max = 2) =>
 
 const PAGE_SIZE = 20;
 
+function formatItemDisplayName(itemCode: string, itemName?: string): string {
+  if (itemName && itemName.trim() && itemName.trim() !== itemCode.trim()) {
+    return itemName.trim();
+  }
+  const raw = (itemCode || '').trim();
+  if (/^(MP|PT)-/i.test(raw)) {
+    const cleaned = raw
+      .replace(/^(MP|PT)-/i, '')
+      .replace(/--+/g, ' x ')
+      .replace(/-/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (cleaned) {
+      return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+    }
+  }
+  return raw;
+}
+
 export function MovementHistoryTable({
   filters = {}
 }: {
@@ -289,9 +308,25 @@ export function MovementHistoryTable({
 
                   {/* Producto y Lote */}
                   <TableCell className='align-top'>
-                    <div className='font-mono text-xs font-semibold text-foreground break-words'>
-                      {m.item_code}
-                    </div>
+                    {(() => {
+                      const displayName = formatItemDisplayName(
+                        m.item_code,
+                        (m as { item_name?: string }).item_name
+                      );
+                      const showCodeSub = displayName !== m.item_code;
+                      return (
+                        <>
+                          <div className='text-xs font-semibold text-foreground break-words'>
+                            {displayName}
+                          </div>
+                          {showCodeSub && (
+                            <div className='font-mono text-[10px] text-muted-foreground'>
+                              {m.item_code}
+                            </div>
+                          )}
+                        </>
+                      );
+                    })()}
                     {m.batch_no && getBatchExpiryBadge(m.batch_no, m.batch_expiry_date)}
                   </TableCell>
 
