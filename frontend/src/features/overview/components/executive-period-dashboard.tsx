@@ -362,7 +362,7 @@ export function ExecutivePeriodDashboard() {
           </span>
           <div className='min-w-0 flex-1'>
             <p className='truncate text-xs font-medium text-slate-500'>
-              Ingresos / Ventas ({periodLabel})
+              {`Ingresos / Ventas (${periodLabel})`}
             </p>
             <p className='mt-0.5 truncate text-xl font-bold leading-tight tracking-tight tabular-nums text-slate-900 sm:text-2xl'>
               {isLoading ? '...' : fmtCop(accountingTotals.totalIncome)}
@@ -376,7 +376,7 @@ export function ExecutivePeriodDashboard() {
           </span>
           <div className='min-w-0 flex-1'>
             <p className='truncate text-xs font-medium text-slate-500'>
-              Egresos / Compras ({periodLabel})
+              {`Egresos / Compras (${periodLabel})`}
             </p>
             <p className='mt-0.5 truncate text-xl font-bold leading-tight tracking-tight tabular-nums text-slate-900 sm:text-2xl'>
               {isLoading ? '...' : fmtCop(accountingTotals.totalExpense)}
@@ -396,7 +396,7 @@ export function ExecutivePeriodDashboard() {
           </span>
           <div className='min-w-0 flex-1'>
             <p className='truncate text-xs font-medium text-slate-500'>
-              Balance Neto ({periodLabel})
+              {`Balance Neto (${periodLabel})`}
             </p>
             <p
               className={`mt-0.5 truncate text-xl font-bold leading-tight tracking-tight tabular-nums sm:text-2xl ${
@@ -416,7 +416,7 @@ export function ExecutivePeriodDashboard() {
           </span>
           <div className='min-w-0 flex-1'>
             <p className='truncate text-xs font-medium text-slate-500'>
-              Stock Real ({fmtQty(stockTotals.totalUnits)} u.)
+              {`Stock Real (${fmtQty(stockTotals.totalUnits)} u.)`}
             </p>
             <p className='mt-0.5 truncate text-xl font-bold leading-tight tracking-tight tabular-nums text-slate-900 sm:text-2xl'>
               {isLoading ? '...' : fmtCop(stockTotals.totalValue)}
@@ -432,7 +432,7 @@ export function ExecutivePeriodDashboard() {
           <CardHeader className='flex flex-row flex-wrap items-center justify-between gap-2 border-b border-emerald-950/10 pb-3'>
             <div>
               <CardTitle className='text-sm font-bold text-foreground'>
-                Resumen Contable — {periodLabel}
+                {`Resumen Contable — ${periodLabel}`}
               </CardTitle>
               <p className='text-[11px] text-muted-foreground'>
                 Sumatoria de ingresos (Ventas POS + Facturas) vs egresos (Compras)
@@ -518,7 +518,7 @@ export function ExecutivePeriodDashboard() {
                 <TableFooter className='border-t bg-slate-50/90'>
                   <TableRow>
                     <TableCell colSpan={2} className='text-xs font-bold text-slate-800'>
-                      TOTALES ({periodLabel})
+                      {`TOTALES (${periodLabel})`}
                     </TableCell>
                     <TableCell className='whitespace-nowrap text-right font-mono text-xs font-bold tabular-nums text-emerald-700'>
                       +{fmtCop(accountingTotals.totalIncome)}
@@ -551,7 +551,7 @@ export function ExecutivePeriodDashboard() {
           <CardHeader className='flex flex-row flex-wrap items-center justify-between gap-2 border-b border-emerald-950/10 pb-3'>
             <div>
               <CardTitle className='text-sm font-bold text-foreground'>
-                Descuentos y Movimientos de Stock — {periodLabel}
+                {`Descuentos y Movimientos de Stock — ${periodLabel}`}
               </CardTitle>
               <p className='text-[11px] text-muted-foreground'>
                 Salidas descontadas del stock, ingresos y saldo resultante
@@ -708,7 +708,7 @@ export function ExecutivePeriodDashboard() {
                 <TableFooter className='border-t bg-slate-50/90'>
                   <TableRow>
                     <TableCell colSpan={2} className='text-xs font-bold text-slate-800'>
-                      SUMAS ({periodLabel})
+                      {`SUMAS (${periodLabel})`}
                     </TableCell>
                     <TableCell className='whitespace-nowrap text-right text-[11px] font-bold tabular-nums'>
                       <span className='text-emerald-700'>+{fmtQty(movementTotals.totalEntriesQty)}</span>
