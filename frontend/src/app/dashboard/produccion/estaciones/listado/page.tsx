@@ -78,8 +78,42 @@ function getWorkstationStatusBadge(status?: string): string {
   }
 }
 
+function formatWorkstationDisplayName(raw: string, isEnglish: boolean): string {
+  const upper = (raw || '').trim().toUpperCase();
+  const known: Record<string, { es: string; en: string }> = {
+    'ESTACION-EMPAQUE-01': { es: 'Estación de Empaque 01', en: 'Packaging Station 01' },
+    'ESTACION-TOSTADO-01': { es: 'Estación de Tostado 01', en: 'Roasting Station 01' },
+    'ESTACION-MIX-01': { es: 'Estación de Mezclado 01', en: 'Mixing Station 01' },
+  };
+  if (known[upper]) {
+    return isEnglish ? known[upper].en : known[upper].es;
+  }
+  if (upper.startsWith('ESTACION-')) {
+    const parts = upper.replace(/^ESTACION-/, '').split('-');
+    const num = parts.length > 1 && /^\d+$/.test(parts[parts.length - 1]) ? parts.pop() : '';
+    const kind = parts.join(' ');
+    const kindMap: Record<string, { es: string; en: string }> = {
+      EMPAQUE: { es: 'Empaque', en: 'Packaging' },
+      TOSTADO: { es: 'Tostado', en: 'Roasting' },
+      MIX: { es: 'Mezclado', en: 'Mixing' },
+      MEZCLA: { es: 'Mezclado', en: 'Mixing' },
+      SELLADO: { es: 'Sellado', en: 'Sealing' },
+      HORNO: { es: 'Horno', en: 'Oven' },
+      PESAJE: { es: 'Pesaje', en: 'Weighing' },
+    };
+    const mapped = kindMap[kind];
+    if (mapped) {
+      return isEnglish
+        ? `${mapped.en} Station${num ? ` ${num}` : ''}`
+        : `Estación de ${mapped.es}${num ? ` ${num}` : ''}`;
+    }
+  }
+  return raw;
+}
+
 export default function EstacionesListadoPage() {
-  const { t } = useTranslation(['production', 'common']);
+  const { t, i18n } = useTranslation(['production', 'common']);
+  const isEnglish = (i18n.language || 'es').toLowerCase().startsWith('en');
   const { translateStatus } = useStatusTranslation();
   const { activeRole, getPermissionForPath } = useDynamicMenu();
 
@@ -387,7 +421,9 @@ export default function EstacionesListadoPage() {
                   filteredWorkstations.map((ws) => (
                     <TableRow key={ws.name}>
                       <TableCell className='font-mono text-xs font-semibold'>{ws.name}</TableCell>
-                      <TableCell className='font-medium'>{ws.workstation_name || ws.name}</TableCell>
+                      <TableCell className='font-medium'>
+                        {formatWorkstationDisplayName(ws.workstation_name || ws.name, isEnglish)}
+                      </TableCell>
                       <TableCell>{ws.workstation_type || '-'}</TableCell>
                       <TableCell>
                         <Badge variant='outline' className={getWorkstationStatusBadge(ws.status)}>
