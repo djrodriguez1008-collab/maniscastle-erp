@@ -2074,6 +2074,25 @@ export function translatePhraseToEn(raw: string): string {
     }
   }
 
+  // 3b. Soporte para nodos partidos por React antes de un contador: "Para Proceso / Empaque (" + {n} + ")"
+  if (!translated && /\s*\($/.test(core)) {
+    const baseText = core.replace(/\s*\($/, '').trim();
+    const baseEn = EXACT_ES_TO_EN[baseText] ?? NORMALIZED_EXACT_MAP.get(baseText.toLowerCase());
+    if (baseEn) {
+      translated = `${baseEn} (`;
+    }
+  }
+
+  // 3c. Soporte para nodos partidos por React antes de un guion largo: "Resumen Contable —" + {period}
+  if (!translated && /\s*[—–]$/.test(core)) {
+    const dash = core.slice(-1);
+    const baseText = core.replace(/\s*[—–]$/, '').trim();
+    const baseEn = EXACT_ES_TO_EN[baseText] ?? NORMALIZED_EXACT_MAP.get(baseText.toLowerCase());
+    if (baseEn) {
+      translated = `${baseEn} ${dash}`;
+    }
+  }
+
   // 4. Coincidencia por patrón dinámico
   if (!translated) {
     for (const [regex, replacer] of PATTERN_RULES) {
@@ -2133,6 +2152,17 @@ export function translatePhraseToEs(raw: string): string {
       const baseEs = REVERSE_EN_TO_ES.get(countMatch[1].trim().toLowerCase());
       if (baseEs) translated = `${baseEs} (${countMatch[2]})`;
     }
+  }
+
+  if (!translated && /\s*\($/.test(core)) {
+    const baseEs = REVERSE_EN_TO_ES.get(core.replace(/\s*\($/, '').trim().toLowerCase());
+    if (baseEs) translated = `${baseEs} (`;
+  }
+
+  if (!translated && /\s*[—–]$/.test(core)) {
+    const dash = core.slice(-1);
+    const baseEs = REVERSE_EN_TO_ES.get(core.replace(/\s*[—–]$/, '').trim().toLowerCase());
+    if (baseEs) translated = `${baseEs} ${dash}`;
   }
 
   if (!translated) {
