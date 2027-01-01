@@ -511,11 +511,6 @@ export default function OrdenesListadoPage() {
                           <div className='font-medium'>
                             {order.item_name || order.production_item}
                           </div>
-                          {order.bom_no && (
-                            <div className='font-mono text-[11px] text-muted-foreground'>
-                              {order.bom_no}
-                            </div>
-                          )}
                         </TableCell>
                         <FormattedTableCell value={order.qty} decimals={0} />
                         <TableCell>{order.planned_start_date?.slice(0, 10) || '-'}</TableCell>
