@@ -480,7 +480,7 @@ export function ExecutivePeriodDashboard() {
                         colSpan={4}
                         className='py-8 text-center text-xs text-muted-foreground'
                       >
-                        No hay operaciones contables en este período ({periodLabel}).
+                        {`No hay operaciones contables en este período (${periodLabel}).`}
                       </TableCell>
                     </TableRow>
                   ) : (
@@ -634,7 +634,7 @@ export function ExecutivePeriodDashboard() {
                         colSpan={4}
                         className='py-8 text-center text-xs text-muted-foreground'
                       >
-                        No hay movimientos de stock en este período ({periodLabel}).
+                        {`No hay movimientos de stock en este período (${periodLabel}).`}
                       </TableCell>
                     </TableRow>
                   ) : (
