@@ -99,7 +99,7 @@ export default function ModuleHubList({
               <h1 className='text-base leading-tight font-bold tracking-tight text-foreground sm:text-lg lg:text-xl'>
                 {title}
               </h1>
-              {subtitle && <p className='text-xs text-muted-foreground'>{subtitle}</p>}
+
             </div>
           </div>
 
@@ -215,7 +215,7 @@ export default function ModuleHubList({
                           <p className='text-xs font-bold text-foreground sm:text-sm'>
                             {item.title}
                           </p>
-                          <p className='text-[11px] text-muted-foreground'>{item.description}</p>
+
                         </div>
                       </div>
                     </TableCell>

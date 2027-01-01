@@ -671,6 +671,11 @@ export const EXACT_ES_TO_EN: Record<string, string> = {
   'Portal de solicitud de pedidos para puntos de venta y módulos con PIN.': 'Order request portal for points of sale and PIN-protected modules.',
   'Administración de puntos de venta autorizados y códigos PIN de acceso.': 'Management of authorized points of sale and access PIN codes.',
   'Inventario, Alistamiento y Distribución': 'Inventory, Picking & Distribution',
+  'Producción y Transformación': 'Production & Processing',
+  'Ventas y Punto de Venta (POS)': 'Sales & Point of Sale (POS)',
+  'Maestros y Catálogos (CRUD)': 'Masters & Catalogs (CRUD)',
+  'Soporte de Materia Prima e Inventario': 'Raw Material & Inventory Support',
+  'Soporte Comercial e Inventario': 'Commercial & Inventory Support',
   'Control de stock en tiempo real, lotes FEFO, despachos y las 3 rutas de entrega.': 'Real-time stock control, FEFO batches, dispatches, and the 3 delivery routes.',
   'Rutas (1, 2, 3)': 'Routes (1, 2, 3)',
 
