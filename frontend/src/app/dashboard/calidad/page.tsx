@@ -422,7 +422,7 @@ export default function ControlCalidadUnificadoPage() {
               </h1>
               <p className="text-xs text-muted-foreground">
                 {isEnglish
-                  ? 'Unified inspection log for Incoming Raw Material (MP) and Finished Goods (PT).'
+                  ? 'Unified inspection log for Incoming Raw Material (RM) and Finished Goods (FG).'
                   : 'Módulo unificado de inspecciones de Entrada (Compras MP) y Producto Terminado (Producción PT).'}
               </p>
             </div>
@@ -523,7 +523,7 @@ export default function ControlCalidadUnificadoPage() {
                     : 'text-slate-700 hover:bg-white'
                 }`}
               >
-                {isEnglish ? 'Incoming (MP)' : 'Entrada / Compras (MP)'} ({counts.mp})
+                {isEnglish ? 'Incoming (RM)' : 'Entrada / Compras (MP)'} ({counts.mp})
               </button>
               <button
                 type="button"
@@ -534,7 +534,7 @@ export default function ControlCalidadUnificadoPage() {
                     : 'text-slate-700 hover:bg-white'
                 }`}
               >
-                {isEnglish ? 'Finished Goods (PT)' : 'Producto Terminado (PT)'} ({counts.pt})
+                {isEnglish ? 'Finished Goods (FG)' : 'Producto Terminado (PT)'} ({counts.pt})
               </button>
             </div>
 
@@ -652,14 +652,14 @@ export default function ControlCalidadUnificadoPage() {
                               variant="outline"
                               className="border-sky-200 bg-sky-50 text-[11px] font-semibold text-sky-800"
                             >
-                              {isEnglish ? 'Incoming (MP)' : 'Entrada (MP)'}
+                              {isEnglish ? 'Incoming (RM)' : 'Entrada (MP)'}
                             </Badge>
                           ) : (
                             <Badge
                               variant="outline"
                               className="border-emerald-200 bg-emerald-50 text-[11px] font-semibold text-emerald-800"
                             >
-                              {isEnglish ? 'Finished (PT)' : 'Prod. Terminado (PT)'}
+                              {isEnglish ? 'Finished (FG)' : 'Prod. Terminado (PT)'}
                             </Badge>
                           )}
                         </TableCell>

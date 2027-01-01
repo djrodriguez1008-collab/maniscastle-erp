@@ -578,6 +578,16 @@ export const EXACT_ES_TO_EN: Record<string, string> = {
   'Ver Lote PT': 'View FG Batch',
   'Stock Agotado': 'Out of Stock',
 
+  // === PRODUCCIÓN Y PORTAL DE PEDIDOS ===
+  'Fabricar': 'Manufacture',
+  'Resumen del Pedido': 'Order Summary',
+  'CONFIRMAR Y ENVIAR A BODEGA': 'CONFIRM & SEND TO WAREHOUSE',
+  'Confirmar y Enviar a Bodega': 'Confirm & Send to Warehouse',
+  'Tu pedido fue enviado a la bodega principal y registrado en el sistema.': 'Your order was sent to the main warehouse and registered in the system.',
+  'Hacer Otro Pedido': 'Place Another Order',
+  'Detalle para Bodega': 'Warehouse Details',
+  'DETALLE PARA BODEGA': 'WAREHOUSE DETAILS',
+
   // Compras
   'Compras': 'Purchases',
   'Resumen de Compras': 'Purchases Overview',
@@ -1831,6 +1841,9 @@ const PATTERN_RULES: Array<[RegExp, (...args: string[]) => string]> = [
   [/^Producto sin existencias:\s*(.+)$/i, (_m, rest) => `Out of stock product: ${rest}`],
   [/^Sin existencias:\s*(.+)$/i, (_m, rest) => `Out of stock: ${translateProductNameToEn(rest)}`],
   [/^Resumen Contable\s*[—–-]\s*(.+)$/i, (_m, p) => `Accounting Summary — ${translatePhraseToEn(p)}`],
+  [/^Resumen del Pedido\s*[·•—–-]\s*(.*)$/i, (_m, rest) => (rest ? `Order Summary · ${rest}` : 'Order Summary ·')],
+  [/^DETALLE PARA BODEGA\s*\((\d+)\s*PRODUCTOS?\)$/i, (_m, n) => `WAREHOUSE DETAILS (${n} ${Number(n) === 1 ? 'PRODUCT' : 'PRODUCTS'})`],
+  [/^Can\.\s*(.+)$/i, (_m, rest) => `Crate ${rest}`],
   [/^Descuentos y Movimientos de Stock\s*[—–-]\s*(.+)$/i, (_m, p) => `Stock Deductions & Movements — ${translatePhraseToEn(p)}`],
   [/^Ingresos \/ Ventas\s*\((.+)\)$/i, (_m, p) => `Revenue / Sales (${translatePhraseToEn(p)})`],
   [/^Egresos \/ Compras\s*\((.+)\)$/i, (_m, p) => `Expenses / Purchases (${translatePhraseToEn(p)})`],
