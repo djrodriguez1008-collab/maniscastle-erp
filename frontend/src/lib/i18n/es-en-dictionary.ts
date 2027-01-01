@@ -632,6 +632,11 @@ export const EXACT_ES_TO_EN: Record<string, string> = {
   'Ej. Maní Salado 250g': 'E.g. Salted Peanuts 250g',
   'Ej. Reposición de inventario inicial': 'E.g. Initial inventory restock',
   'Ej: Furgón NHR / Camioneta': 'E.g. Delivery Van / Pickup',
+  'Calidad y Lotes FEFO': 'Quality & FEFO Batches',
+  'Inspecciones de calidad y novedades de lotes': 'Quality inspections and batch updates',
+  'Auditoría y Seguridad': 'Audit & Security',
+  'Anulaciones de documentos y recuperación de contraseñas': 'Document cancellations and password recovery',
+  'Envío inmediato (1 correo por evento)': 'Immediate send (1 email per event)',
 
   // Compras
   'Compras': 'Purchases',
@@ -1889,6 +1894,7 @@ const PATTERN_RULES: Array<[RegExp, (...args: string[]) => string]> = [
   [/^Resumen del Pedido\s*[·•—–-]\s*(.*)$/i, (_m, rest) => (rest ? `Order Summary · ${rest}` : 'Order Summary ·')],
   [/^DETALLE PARA BODEGA\s*\((\d+)\s*PRODUCTOS?\)$/i, (_m, n) => `WAREHOUSE DETAILS (${n} ${Number(n) === 1 ? 'PRODUCT' : 'PRODUCTS'})`],
   [/^Can\.\s*(.+)$/i, (_m, rest) => `Crate ${rest}`],
+  [/^Resumen agrupado\s*\(Anti-spam\s*·\s*cada\s+(\d+)\s*min\)$/i, (_m, n) => `Grouped digest (Anti-spam · every ${n} min)`],
   [/^Descuentos y Movimientos de Stock\s*[—–-]\s*(.+)$/i, (_m, p) => `Stock Deductions & Movements — ${translatePhraseToEn(p)}`],
   [/^Ingresos \/ Ventas\s*\((.+)\)$/i, (_m, p) => `Revenue / Sales (${translatePhraseToEn(p)})`],
   [/^Egresos \/ Compras\s*\((.+)\)$/i, (_m, p) => `Expenses / Purchases (${translatePhraseToEn(p)})`],

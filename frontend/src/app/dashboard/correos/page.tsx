@@ -494,7 +494,7 @@ export default function EmailManagerPage() {
                               className='flex h-9 w-full rounded-md border border-input bg-white px-2.5 py-1 text-xs font-medium'
                             >
                               <option value='digest'>
-                                Resumen agrupado (Anti-spam · cada {config.digestIntervalMinutes} min)
+                                {`Resumen agrupado (Anti-spam · cada ${config.digestIntervalMinutes} min)`}
                               </option>
                               <option value='immediate'>Envío inmediato (1 correo por evento)</option>
                             </select>
