@@ -486,11 +486,6 @@ export default function CalidadListadoPage() {
                           <div className='font-medium'>
                             {inspection.item_name || inspection.item_code || '-'}
                           </div>
-                          {inspection.item_code && inspection.item_name && (
-                            <div className='font-mono text-[11px] text-muted-foreground'>
-                              {inspection.item_code}
-                            </div>
-                          )}
                         </TableCell>
                         <TableCell className='font-mono text-xs'>
                           {inspection.batch_no ? (

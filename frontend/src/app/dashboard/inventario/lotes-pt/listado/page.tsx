@@ -652,11 +652,6 @@ export default function LotesPTListadoPage() {
                         </TableCell>
                         <TableCell>
                           <div className='font-medium'>{batch.item_name || batch.item}</div>
-                          {batch.item && batch.item_name && (
-                            <div className='font-mono text-[11px] text-muted-foreground'>
-                              {batch.item}
-                            </div>
-                          )}
                         </TableCell>
                         <TableCell className='text-right font-mono text-sm font-semibold'>
                           <span className={qty > 0 ? 'text-emerald-700' : 'text-muted-foreground'}>

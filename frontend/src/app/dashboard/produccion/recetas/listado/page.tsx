@@ -502,11 +502,6 @@ export default function RecetasListadoPage() {
                           <div className='text-xs font-semibold text-foreground'>
                             {bom.item_name || bom.item}
                           </div>
-                          {bom.item && bom.item_name && (
-                            <div className='font-mono text-[11px] text-muted-foreground'>
-                              {bom.item}
-                            </div>
-                          )}
                         </TableCell>
                         <TableCell className='pr-6 text-right text-xs font-semibold whitespace-nowrap'>
                           {bom.quantity ? `${formatNumber(bom.quantity)} ${bom.uom || ''}` : '—'}

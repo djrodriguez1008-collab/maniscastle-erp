@@ -338,11 +338,6 @@ export default function FabricacionListadoPage() {
                         <TableCell className='font-mono text-xs font-semibold'>{wo.name}</TableCell>
                         <TableCell>
                           <div className='font-medium'>{wo.item_name || wo.production_item}</div>
-                          {wo.production_item && wo.item_name && (
-                            <div className='font-mono text-[11px] text-muted-foreground'>
-                              {wo.production_item}
-                            </div>
-                          )}
                         </TableCell>
                         <TableCell className='text-right font-medium'>
                           {formatNumber(transferred)}

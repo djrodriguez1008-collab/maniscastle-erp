@@ -483,11 +483,6 @@ export default function LotesPtListadoPage() {
                         </TableCell>
                         <TableCell>
                           <div className='font-medium'>{batch.item_name || batch.item || '-'}</div>
-                          {batch.item && batch.item_name && (
-                            <div className='font-mono text-[11px] text-muted-foreground'>
-                              {batch.item}
-                            </div>
-                          )}
                         </TableCell>
                         <FormattedTableCell value={batch.batch_qty} decimals={2} />
                         <TableCell className='text-xs'>

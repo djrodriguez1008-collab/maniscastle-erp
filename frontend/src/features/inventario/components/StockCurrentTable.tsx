@@ -738,9 +738,6 @@ export function StockCurrentTable({ filters = {} }: { filters?: StockCurrentFilt
                               {displayName}
                             </div>
                             <div className='flex flex-wrap items-center gap-1.5'>
-                              <span className='font-mono text-[10.5px] text-muted-foreground'>
-                                {bin.item_code}
-                              </span>
                               <Badge
                                 variant='outline'
                                 title={flow.hint}

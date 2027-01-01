@@ -308,25 +308,12 @@ export function MovementHistoryTable({
 
                   {/* Producto y Lote */}
                   <TableCell className='align-top'>
-                    {(() => {
-                      const displayName = formatItemDisplayName(
+                    <div className='text-xs font-semibold text-foreground break-words'>
+                      {formatItemDisplayName(
                         m.item_code,
                         (m as { item_name?: string }).item_name
-                      );
-                      const showCodeSub = displayName !== m.item_code;
-                      return (
-                        <>
-                          <div className='text-xs font-semibold text-foreground break-words'>
-                            {displayName}
-                          </div>
-                          {showCodeSub && (
-                            <div className='font-mono text-[10px] text-muted-foreground'>
-                              {m.item_code}
-                            </div>
-                          )}
-                        </>
-                      );
-                    })()}
+                      )}
+                    </div>
                     {m.batch_no && getBatchExpiryBadge(m.batch_no, m.batch_expiry_date)}
                   </TableCell>
 
